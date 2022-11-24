@@ -1,0 +1,42 @@
+# Welcome to serverless. Read the docs
+# https://serverless.com/framework/docs/
+
+# Serverless.yml is the configuration the CLI
+# uses to deploy your code to your provider of choice
+
+# The `service` block is the name of the service
+service: recontrails-api
+
+frameworkVersion: '3'
+
+# The `provider` block defines where your service will be deployed
+provider:
+  name: aws
+  memorySize: 2048
+  stage: production
+  runtime: nodejs12.x
+  timeout: 15
+  region: us-east-2
+
+# The `functions` block defines what code to deploy
+functions:
+  ReconTrails:
+    handler: server.ReconTrails
+    # The `events` block defines how to trigger the handler.helloWorld code
+    events:
+      - http: ANY /{proxy+}
+      - http: ANY /
+
+    environment:
+      DB_HOST: ${env:DB_HOST}
+      DB_HOST_PORT: ${env:DB_HOST_PORT}
+      DB_NAME: ${env:DB_NAME}
+      DB_PASS: ${env:DB_PASS}
+      DB_USER: ${env:DB_USER}
+      SECRET: ${env:SECRET}
+
+    # events:
+    #   - http:
+    #       path: hello-world
+    #       method: get
+    #       cors: true
