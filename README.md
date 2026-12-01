@@ -40,13 +40,12 @@ When someone creates an operation, `AddOperation` inserts it and then adds the c
 
 ```bash
 npm install
-# create .env with DB_HOST, DB_HOST_PORT, DB_USER, DB_PASS, DB_NAME, PORT, SECRET
+# create .env with DB_HOST, DB_HOST_PORT, DB_USER, DB_PASS, DB_NAME, PORT, SECRET, SESSION_SECRET
 npm start
 ```
 
 ## What i would change today
 
-- Move credentials out of the repo and into AWS Secrets Manager or SSM, and rotate them.
 - Send the JWT in an `Authorization` header and check it once in middleware instead of in every model function.
 - Use proper status codes. Errors currently return 200 with an `ErrorMessage` field.
 - Check membership before reading or changing an operation by id. Right now some endpoints trust any valid id.
